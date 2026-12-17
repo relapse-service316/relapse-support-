@@ -1,335 +1,733 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>RELAPSE — обслуживание компьютеров</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RELAPSE — обслуживание ПК и ноутбуков</title>
+<meta name="description" content="RELAPSE: чистка от пыли, замена термопасты, обслуживание видеокарт, переустановка Windows, драйверы, оптимизация и настройка ПК для работы и игр.">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090B'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23C98A4B' stroke-width='2'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23E8B27A'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#090909;--panel:#111;--panel2:#171717;--line:#292929;--text:#f4f4f4;--muted:#a1a1a1;--accent:#d8d8d8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:5;background:rgba(9,9,9,.88);backdrop-filter:blur(16px);border-bottom:1px solid #202020}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:23px;font-weight:900;letter-spacing:.2em}.logo span{color:#777}.navlinks{display:flex;gap:28px;color:#b8b8b8;font-size:13px}.navlinks a:hover{color:white}.mobile-menu{display:none;position:relative;color:#eee;font-size:12px;letter-spacing:.12em}.mobile-menu summary{list-style:none;cursor:pointer;border:1px solid #333;border-radius:7px;padding:10px 12px}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu summary span{margin-left:8px;color:#999}.mobile-menu[open] summary span{display:inline-block;transform:rotate(45deg)}.mobile-menu-links{position:absolute;right:0;top:46px;width:190px;padding:10px;background:#111;border:1px solid #333;border-radius:8px;display:grid;gap:0;box-shadow:0 12px 30px #0009}.mobile-menu-links a{padding:13px 10px;color:#ccc;border-bottom:1px solid #252525}.mobile-menu-links a:last-child{border:0}.mobile-menu-links a:active{color:#fff;background:#222}
-.hero{min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;padding:70px 0}.eyebrow{font-size:11px;letter-spacing:.28em;color:#999;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,92px);line-height:.94;letter-spacing:-.065em;margin:22px 0}.hero h1 span{color:#777}.hero p{max-width:510px;color:#aaa;font-size:16px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border-radius:7px;font-size:13px;font-weight:700;transition:.2s;border:1px solid #555}.btn.primary{background:#eee;color:#090909;border-color:#eee}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.secondary{color:#eee;background:transparent}
-.hero-art{min-height:420px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #262626;border-radius:14px;background:radial-gradient(ellipse at 50% 45%,#292929 0,#121212 42%,#0b0b0b 75%)}.orb{width:230px;height:230px;border-radius:50%;border:1px solid #666;box-shadow:0 0 90px #7772,inset 0 0 55px #aaa2;position:relative}.orb:before,.orb:after{content:"";position:absolute;inset:23px;border:1px solid #555;border-radius:50%;transform:rotateX(68deg) scaleY(.65)}.orb:after{transform:rotateY(68deg) scaleX(.65)}.art-word{position:absolute;bottom:25px;left:25px;font-size:10px;letter-spacing:.25em;color:#888}.art-index{position:absolute;top:25px;right:25px;color:#666;font-size:11px;letter-spacing:.2em}
-section{padding:90px 0;border-top:1px solid #1d1d1d}.section-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:34px}.section-top h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.05em;line-height:1;margin:12px 0 0}.section-top p{color:#999;max-width:360px;font-size:13px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.service{background:linear-gradient(145deg,#151515,#0e0e0e);border:1px solid #292929;border-radius:10px;padding:25px;min-height:205px;transition:.25s}.service:hover{border-color:#666;transform:translateY(-3px)}.num{color:#777;font-size:11px;letter-spacing:.18em}.service h3{font-size:19px;margin:28px 0 8px}.service p{color:#999;font-size:13px;margin:0}.service .arrow{float:right;color:#888}
-.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}.about h2{font-size:clamp(35px,5vw,58px);letter-spacing:-.05em;line-height:1;margin:12px 0}.about-copy{color:#aaa;font-size:15px;max-width:600px}.features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:25px}.feature{padding:16px;border:1px solid #292929;border-radius:8px;color:#ddd;font-size:13px}.feature b{display:block;color:white;margin-bottom:5px}
-.callout{background:#eee;color:#111;border-radius:12px;padding:42px;display:flex;justify-content:space-between;align-items:center;gap:30px}.callout h2{font-size:clamp(30px,5vw,48px);line-height:1;letter-spacing:-.05em;margin:0 0 12px}.callout p{color:#555;margin:0;font-size:14px}.callout .btn{border-color:#111;background:#111;color:#fff;white-space:nowrap}
- .request-panel{max-width:680px;background:linear-gradient(145deg,#151515,#0e0e0e);border:1px solid #292929;border-radius:12px;padding:28px}
-#requestForm{display:grid;gap:10px}#requestForm label{font-size:10px;letter-spacing:.18em;color:#999;margin-top:8px}
-#requestForm input,#requestForm select,#requestForm textarea{width:100%;background:#090909;color:#eee;border:1px solid #333;border-radius:7px;padding:14px;font:inherit;font-size:14px;outline:none}
-#requestForm input:focus,#requestForm select:focus,#requestForm textarea:focus{border-color:#888}
-#requestForm textarea{resize:vertical}.submit-btn{margin-top:12px;cursor:pointer;font:inherit}.form-note{font-size:11px;color:#888;margin:4px 0 0}.form-note b{color:#ddd}.contact-number{display:inline-flex;gap:8px;align-items:center;margin-top:12px;color:#ddd;font-size:13px}.contact-number a{color:#fff;text-decoration:underline;text-underline-offset:3px}
-footer{padding:35px 0;color:#777;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot strong{color:#ddd;letter-spacing:.2em}
-.reveal{animation:rise .8s both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){.navlinks{display:none}.mobile-menu{display:block}.hero{grid-template-columns:1fr;padding:65px 0 45px;min-height:auto}.hero-art{min-height:300px}.grid{grid-template-columns:1fr 1fr}.section-top{display:block}.section-top p{margin-top:16px}.about{grid-template-columns:1fr;gap:20px}.callout{padding:28px;display:block}.callout .btn{margin-top:22px}.foot{align-items:flex-start;flex-direction:column}}
-@media(max-width:480px){.wrap{width:min(100% - 30px,1120px)}.grid{grid-template-columns:1fr}.service{min-height:165px}.service h3{margin-top:18px}.hero h1{font-size:58px}.features{grid-template-columns:1fr}.hero-art{min-height:260px}}
-
-/* RELAPSE motion system */
-@keyframes heroFade{0%{opacity:0;transform:translateY(24px);filter:blur(5px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
-@keyframes orbPulse{0%,100%{transform:scale(.96) rotate(0deg);box-shadow:0 0 55px #7772,inset 0 0 35px #aaa1}50%{transform:scale(1.04) rotate(8deg);box-shadow:0 0 105px #aaa3,inset 0 0 65px #ddd2}}
-@keyframes orbit{from{transform:rotateX(68deg) scaleY(.65) rotate(0)}to{transform:rotateX(68deg) scaleY(.65) rotate(360deg)}}
-@keyframes shine{0%{background-position:180% 0}100%{background-position:-180% 0}}
-@keyframes lineIn{from{width:0;opacity:0}to{width:100%;opacity:1}}
-@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.hero .reveal{animation:heroFade 1s cubic-bezier(.2,.7,.2,1) both}
-.hero-art{animation:heroFade 1.15s .15s both}
-.orb{animation:orbPulse 7s ease-in-out infinite}
-.orb:before{animation:orbit 22s linear infinite}
-.orb:after{animation:orbit 28s linear infinite reverse}
-.logo{transition:letter-spacing .35s ease}
-.logo:hover{letter-spacing:.28em}
-.eyebrow{animation:heroFade .8s .12s both}
-.btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
-.btn.primary{background-image:linear-gradient(110deg,#eee 0%,#fff 35%,#c9c9c9 50%,#eee 65%,#eee 100%);background-size:220% 100%}
-.btn.primary:hover{background-position:100% 0;box-shadow:0 8px 28px #fff2}
-.service{position:relative;overflow:hidden}
-.service:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:#ddd;transform:scaleY(0);transform-origin:bottom;transition:transform .35s ease}
-.service:hover:before{transform:scaleY(1)}
-.service .num,.service h3,.service p{transition:transform .3s ease,color .3s ease}
-.service:hover h3{transform:translateX(5px)}
-.reveal-up{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
-.reveal-up.is-visible{opacity:1;transform:translateY(0)}
-.service.reveal-up:nth-child(2){transition-delay:.08s}
-.service.reveal-up:nth-child(3){transition-delay:.16s}
-.service.reveal-up:nth-child(4){transition-delay:.04s}
-.service.reveal-up:nth-child(5){transition-delay:.12s}
-.service.reveal-up:nth-child(6){transition-delay:.2s}
-.callout{transition:transform .35s ease,box-shadow .35s ease}
-.callout:hover{transform:translateY(-4px);box-shadow:0 18px 55px #0008}
-.mobile-menu-links a{transition:padding-left .2s ease,color .2s ease}
-.mobile-menu-links a:hover{padding-left:16px;color:#fff}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal-up{opacity:1;transform:none}}
-
-
-/* Premium hover illumination */
-@media (hover:hover) and (pointer:fine){
-  .navlinks a{position:relative;transition:color .25s ease,text-shadow .25s ease}
-  .navlinks a::after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:#eee;box-shadow:0 0 10px #fff;transition:right .28s ease}
-  .navlinks a:hover{color:#fff;text-shadow:0 0 14px #fff8}
-  .navlinks a:hover::after{right:0}
-  .logo:hover{color:#fff;text-shadow:0 0 18px #fff8}
-  .service:hover{border-color:#777;box-shadow:0 0 0 1px #ffffff12,0 12px 36px #fff1, inset 0 0 28px #ffffff08}
-  .service:hover .num{color:#eee;text-shadow:0 0 12px #fff8}
-  .service:hover h3{color:#fff;text-shadow:0 0 16px #fff5}
-  .service:hover .arrow{color:#fff;text-shadow:0 0 12px #fff}
-  .feature{transition:border-color .25s ease,background .25s ease,box-shadow .25s ease,transform .25s ease}
-  .feature:hover{border-color:#777;background:#1a1a1a;box-shadow:0 0 24px #fff1;transform:translateY(-3px)}
-  .mobile-menu summary:hover{border-color:#888;box-shadow:0 0 18px #fff2}
-  .btn.secondary:hover{border-color:#eee;box-shadow:0 0 22px #fff2;color:#fff}
-  #requestForm input:hover,#requestForm select:hover,#requestForm textarea:hover{border-color:#777;box-shadow:0 0 16px #fff1}
-  #requestForm input:focus,#requestForm select:focus,#requestForm textarea:focus{border-color:#ddd;box-shadow:0 0 0 3px #ffffff12,0 0 22px #fff2}
+:root{
+  --obsidian:#08090B;
+  --graphite:#101216;
+  --panel:#14171C;
+  --line:#23272F;
+  --line-2:#2E333C;
+  --text:#ECE9E3;
+  --muted:#9A9DA6;
+  --copper:#C98A4B;
+  --copper-hi:#E8B27A;
+  --copper-lo:#7A4F28;
+  --serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--obsidian);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--copper-hi);outline-offset:3px;border-radius:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
 
+/* ---------- Header ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:40;height:72px;display:flex;align-items:center;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
+.bar.scrolled{background:rgba(8,9,11,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+.brand{font:700 20px/1 var(--serif);letter-spacing:.38em;text-decoration:none;color:var(--text);padding:8px 0}
+.nav{display:flex;align-items:center;gap:clamp(16px,3vw,36px)}
+.nav a.link{text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500;transition:color .2s}
+.nav a.link:hover{color:var(--text)}
 
-/* Tap and expanded service tiles */
-.service{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .25s ease,background .25s ease,box-shadow .25s ease,transform .25s ease}
-.service:active,.btn:active,.mobile-menu summary:active,.service-order:active{transform:scale(.975);filter:brightness(1.25);box-shadow:0 0 28px #fff3}
-.service .arrow{transition:transform .3s ease,color .3s ease}
-.service[aria-expanded="true"]{grid-column:span 2;border-color:#aaa;background:linear-gradient(145deg,#1d1d1d,#101010);box-shadow:0 0 32px #fff2}
-.service[aria-expanded="true"] .arrow{transform:rotate(45deg);color:#fff}
-.service-more{display:grid;grid-template-rows:0fr;opacity:0;max-height:0;overflow:hidden;transition:max-height .45s ease,opacity .35s ease,margin .35s ease}
-.service[aria-expanded="true"] .service-more{grid-template-rows:1fr;opacity:1;max-height:1200px;margin-top:18px}
-.service-more p{font-size:13px;color:#bcbcbc;margin:0 0 10px;line-height:1.65}
-.service-more b{color:#eee}
-.service-order{display:inline-flex;justify-self:start;margin-top:8px;padding:10px 13px;border:1px solid #666;border-radius:6px;font-size:10px;letter-spacing:.13em;font-weight:700;transition:all .2s ease}
-.service-order:hover{color:#090909;background:#eee;border-color:#eee;box-shadow:0 0 18px #fff4}
-@media(max-width:760px){.service[aria-expanded="true"]{grid-column:span 2}}
-@media(max-width:480px){.service[aria-expanded="true"]{grid-column:span 1}.service[aria-expanded="true"] .service-more{max-height:1400px}}
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--text);font-weight:600;font-size:15px;text-decoration:none;transition:border-color .25s,background .25s,transform .25s var(--ease),box-shadow .3s}
+.btn:hover{border-color:var(--copper);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--copper-hi),var(--copper) 55%,#A9702F);border-color:transparent;color:#15100A}
+.btn.primary:hover{box-shadow:0 10px 34px -10px rgba(232,178,122,.55)}
+.btn.sm{height:40px;padding:0 20px;font-size:14px}
 
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;isolation:isolate}
+.hero-glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(640px circle at var(--gx,72%) var(--gy,48%),rgba(201,138,75,.16),transparent 62%),radial-gradient(900px circle at 10% 110%,rgba(255,255,255,.035),transparent 60%);transition:background .2s}
+.hero .wrap{width:100%;min-width:0;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(24px,5vw,72px)}
+.wordmark{display:block;overflow:hidden;white-space:nowrap;padding:0 0 .1em;margin:0;font:600 clamp(44px,6.4vw,104px)/.95 var(--serif);letter-spacing:.06em}
+.wordmark .ch{display:inline-block;animation:rise 1s var(--ease) both;animation-delay:calc(var(--i)*70ms + 150ms)}
+@keyframes rise{from{transform:translateY(108%)}to{transform:none}}
+.hero-copy{min-width:0}
+.lede{margin:22px 0 0;max-width:20ch;font:500 clamp(28px,3.4vw,44px)/1.14 var(--serif);animation:fade 1s ease both;animation-delay:.9s}
+.hero-text{margin:22px 0 0;max-width:46ch;color:var(--muted);animation:fade 1s ease both;animation-delay:1.05s}
+.hero-cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;animation:fade 1s ease both;animation-delay:1.2s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-.service-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}
-.service-gallery figure{margin:0;min-width:0;overflow:hidden;border:1px solid #303030;border-radius:8px;background:#090909}
-.service-gallery img{display:block;width:100%;height:145px;object-fit:cover;filter:grayscale(22%) brightness(.82);transition:transform .45s ease,filter .35s ease}
-.service-gallery figure:hover img{transform:scale(1.045);filter:grayscale(0) brightness(1)}
-.service-gallery figcaption{padding:8px 10px;color:#999;font-size:10px;line-height:1.4}
-.service[aria-expanded="true"] .service-gallery{animation:heroFade .5s ease both}
-@media(max-width:480px){.service-gallery img{height:112px}.service-gallery{gap:7px}}
+.die-wrap{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
+.die{width:100%;height:100%;overflow:visible}
+.pkg{fill:#0D0F13;stroke:var(--line-2);stroke-width:1.5}
+.pin{stroke:var(--line-2);stroke-width:2;stroke-linecap:round}
+.ihs{fill:url(#ihsGrad);stroke:var(--copper-lo);stroke-width:1.5}
+.ihs-ring{fill:none;stroke:rgba(201,138,75,.35);stroke-width:1}
+.pipe{fill:none;stroke:var(--copper);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.7s var(--ease) forwards;animation-delay:calc(.7s + var(--d)*.22s)}
+.flow{fill:none;stroke:var(--copper-hi);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:.018 .13;opacity:0;animation:flowin .8s ease forwards,flow 3.4s linear infinite;animation-delay:calc(2.4s + var(--d)*.22s),calc(2.4s + var(--d)*.22s)}
+.pipe-end{fill:var(--copper-hi);opacity:0;animation:fadeonly .5s ease forwards;animation-delay:calc(2s + var(--d)*.22s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes flowin{to{opacity:.95}}
+@keyframes flow{to{stroke-dashoffset:-.148}}
+@keyframes fadeonly{to{opacity:1}}
+.core{fill:var(--copper-lo);opacity:.3;animation:heat 3.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes heat{0%,100%{opacity:.22;fill:var(--copper-lo)}50%{opacity:.95;fill:var(--copper-hi)}}
+.die-halo{transform-origin:300px 300px;animation:halo 4.4s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+.die-frame{fill:none;stroke:var(--copper);stroke-width:1.5}
 
-/* Live chat */
-#rlChatBtn{position:fixed;right:20px;bottom:20px;z-index:20;width:58px;height:58px;border-radius:50%;border:1px solid #555;background:#eee;color:#090909;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 30px #000a;transition:transform .2s ease,box-shadow .2s ease}
-#rlChatBtn:hover{transform:translateY(-2px);box-shadow:0 0 26px #fff3,0 8px 30px #000a}
-#rlChatBtn svg{width:26px;height:26px}
-#rlBadge{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;display:none}
-#rlChat{position:fixed;right:20px;bottom:90px;z-index:21;width:360px;max-width:calc(100vw - 24px);height:480px;max-height:calc(100vh - 110px);display:none;flex-direction:column;background:#111;border:1px solid #333;border-radius:14px;box-shadow:0 20px 60px #000c;overflow:hidden}
-#rlChat.open{display:flex;animation:heroFade .3s ease both}
-.rl-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #262626;background:#151515}
-.rl-head b{letter-spacing:.18em;font-size:13px}.rl-head small{display:block;color:#888;font-size:11px;margin-top:2px}
-.rl-close{background:none;border:0;color:#aaa;font-size:22px;cursor:pointer;line-height:1;padding:4px 8px}.rl-close:hover{color:#fff}
-.rl-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
-.rl-m{max-width:82%;padding:9px 12px;border-radius:10px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}
-.rl-m.owner{align-self:flex-start;background:#1e1e1e;border:1px solid #2c2c2c;color:#eee}
-.rl-m.visitor{align-self:flex-end;background:#eee;color:#090909}
-.rl-m.sys{align-self:center;max-width:95%;background:none;color:#888;font-size:11.5px;text-align:center}
-.rl-form{border-top:1px solid #262626;padding:10px;display:grid;gap:8px;background:#0e0e0e}
-.rl-form input,.rl-form textarea{width:100%;background:#090909;color:#eee;border:1px solid #333;border-radius:7px;padding:10px 12px;font:inherit;font-size:14px;outline:none;resize:none}
-.rl-form input:focus,.rl-form textarea:focus{border-color:#aaa}
-.rl-row{display:flex;gap:8px;align-items:flex-end}.rl-row textarea{flex:1;max-height:90px}
-.rl-send{border:0;border-radius:7px;background:#eee;color:#090909;font-weight:700;font-size:13px;padding:0 15px;height:42px;cursor:pointer}.rl-send:disabled{opacity:.5;cursor:default}
-@media(max-width:480px){#rlChat{right:8px;bottom:82px;height:calc(100vh - 100px)}#rlChatBtn{right:14px;bottom:14px}.rl-form input,.rl-form textarea{font-size:16px}}
+/* ---------- Sections ---------- */
+section{position:relative}
+.sec{padding:clamp(72px,10vw,130px) 0}
+.sec-head{max-width:640px;margin-bottom:clamp(36px,5vw,60px)}
+h2{margin:0;font:600 clamp(38px,5.2vw,64px)/1.04 var(--serif);letter-spacing:.005em}
+.sec-head p{margin:16px 0 0;color:var(--muted);max-width:52ch}
 
+/* ---------- Service tiles ---------- */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:30px;text-align:left;min-height:260px;padding:28px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),#0E1013);overflow:hidden;isolation:isolate;transition:border-color .35s,transform .45s var(--ease)}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(201,138,75,.2),transparent 62%);transition:opacity .4s}
+.tile:hover{border-color:var(--copper-lo);transform:translateY(-3px)}
+.tile:hover::before{opacity:1}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}.s12{grid-column:span 12}
+.s7,.s5{min-height:300px}
+.s12{min-height:210px}
+.ico{width:46px;height:46px;color:var(--copper-hi)}
+.ico svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.tile .t{display:block;margin:0 0 10px;font:600 clamp(26px,2.5vw,32px)/1.08 var(--serif);max-width:20ch}
+.tile .d{display:block;color:var(--muted);font-size:15px;max-width:42ch}
+.tile .more{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--text)}
+.plus{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);transition:transform .5s var(--ease),border-color .3s,background .3s}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--copper-hi);transform:translate(-50%,-50%)}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.tile:hover .plus{transform:rotate(90deg);border-color:var(--copper);background:rgba(201,138,75,.1)}
+.s12{flex-direction:row;align-items:center;justify-content:flex-start;gap:34px}
+.s12 .body{flex:1}
+.s12 .more{flex:none;gap:18px}
+.s12 .t{max-width:none}
+
+/* tiles appear once as a group */
+.grid.pre .tile{opacity:0;transform:translateY(28px)}
+.grid.in .tile{opacity:1;transform:none;transition:opacity .8s ease calc(var(--i)*70ms),transform .9s var(--ease) calc(var(--i)*70ms),border-color .35s}
+.grid.in .tile:hover{transform:translateY(-3px);transition:border-color .35s,transform .45s var(--ease)}
+
+/* ---------- Service sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:clamp(10px,3vw,40px)}
+.sheet.open{display:flex}
+.sheet-bg{position:absolute;inset:0;background:rgba(4,5,7,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0}
+.panel{position:relative;width:100%;max-width:900px;max-height:min(88vh,860px);overflow:auto;overscroll-behavior:contain;border-radius:26px;border:1px solid var(--line-2);background:linear-gradient(160deg,#171A20,#0E1013);padding:clamp(26px,4vw,52px);box-shadow:0 40px 120px -30px rgba(0,0,0,.9)}
+.panel:focus{outline:none}
+.panel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.panel .ico{width:56px;height:56px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.02);display:grid;place-items:center;transition:border-color .25s,transform .4s var(--ease)}
+.x:hover{border-color:var(--copper);transform:rotate(90deg)}
+.x svg{width:16px;height:16px;stroke:var(--text);stroke-width:1.6;stroke-linecap:round}
+.panel h3{margin:22px 0 0;font:600 clamp(32px,4.4vw,52px)/1.05 var(--serif)}
+.panel .lead{margin:18px 0 0;font-size:17px;color:#C9C7C2;max-width:60ch}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,56px);margin-top:36px}
+.cols h4{margin:0 0 14px;font:600 24px/1.1 var(--serif)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.list li{position:relative;padding-left:22px;color:#C9C7C2;font-size:15px}
+.list li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:1.5px;background:var(--copper)}
+.result{margin-top:34px;padding:20px 22px;border-radius:16px;border:1px solid var(--line-2);background:rgba(201,138,75,.06);color:#D8D5CE;font-size:15px}
+.result b{display:block;margin-bottom:4px;font:600 22px/1.2 var(--serif);color:var(--copper-hi)}
+.panel-cta{position:sticky;bottom:calc(-1 * clamp(26px,4vw,52px));margin:34px calc(-1 * clamp(26px,4vw,52px)) calc(-1 * clamp(26px,4vw,52px));padding:18px clamp(26px,4vw,52px);display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:linear-gradient(180deg,rgba(14,16,19,0),#0E1013 38%)}
+.panel-cta span{color:var(--muted);font-size:14px}
+
+/* ---------- Process ---------- */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,40px);counter-reset:s}
+.steps li{position:relative;padding-top:30px;border-top:1px solid var(--line-2)}
+.steps li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--copper)}
+.steps .n{display:block;font:600 44px/1 var(--serif);color:var(--copper-hi);margin-bottom:14px}
+.steps b{display:block;font:600 24px/1.15 var(--serif);margin-bottom:8px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- CTA + footer ---------- */
+.cta{padding:clamp(40px,6vw,76px);border-radius:28px;border:1px solid var(--line-2);background:radial-gradient(700px circle at 85% 0%,rgba(201,138,75,.18),transparent 60%),linear-gradient(160deg,#15181E,#0D0F13);display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.cta h2{max-width:16ch;font-size:clamp(34px,4.4vw,56px)}
+.cta p{margin:14px 0 0;color:var(--muted);max-width:44ch}
+footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .brand{font-size:16px;color:var(--text)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .die-wrap{max-width:420px;order:-1;margin:0 auto}
+  .hero{padding-top:96px}
+  .wordmark{font-size:clamp(44px,13.5vw,110px)}
+  .tile{grid-column:span 6}
+  .tile.s12{grid-column:1/-1}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .nav a.link{display:none}
+  .tile,.tile.s12{grid-column:1/-1;min-height:0}
+  .s12{flex-direction:column;align-items:flex-start;gap:30px}
+  .s12 .more{width:100%;justify-content:space-between}
+  .cols{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .panel{border-radius:22px;max-height:92vh}
+  .cta{padding:32px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
+  .pipe{stroke-dashoffset:0}.flow{opacity:.9}.pipe-end{opacity:1}
+  .grid.pre .tile{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="logo" href="#top">REL<span>APSE</span></a>
-<nav class="navlinks" id="navlinks"><a href="#services">УСЛУГИ</a><a href="#about">О СЕРВИСЕ</a><a href="#contact">ЗАПИСЬ</a></nav>
-<details class="mobile-menu"><summary>МЕНЮ <span>＋</span></summary><div class="mobile-menu-links"><a href="#services">УСЛУГИ</a><a href="#about">О СЕРВИСЕ</a><a href="#contact">ЗАПИСЬ</a></div></details>
-</div></header>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="RELAPSE, на главную">RELAPSE</a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="link" href="#services">Услуги</a>
+      <a class="link" href="#process">Как проходит работа</a>
+      <a class="btn primary sm" href="#" data-tg target="_blank" rel="noopener">Записаться</a>
+    </nav>
+  </div>
+</header>
+
 <main id="top">
-<div class="wrap hero">
-<div class="reveal">
-<div class="eyebrow">PC SERVICE / TOLYATTI</div>
-<h1>ТЕХНИКА.<br><span>ПОД КОНТРОЛЕМ.</span></h1>
-<p>Обслуживание, чистка и настройка компьютеров. Возвращаем системе порядок, стабильность и аккуратный внешний вид.</p>
-<div class="actions"><a class="btn primary" href="#contact">ОСТАВИТЬ ЗАЯВКУ ↗</a><a class="btn secondary" href="#services">НАШИ УСЛУГИ</a><a class="btn secondary" href="#chat">НАПИСАТЬ В ЧАТ</a></div>
-</div>
-<div class="hero-art" aria-label="Абстрактная графика Relapse"><div class="art-index">R / 001</div><div class="orb"></div><div class="art-word">RELAPSE — SYSTEM CARE</div></div>
-</div>
-<section id="services"><div class="wrap">
-<div class="section-top"><div><div class="eyebrow">01 / ЧТО МЫ ДЕЛАЕМ</div><h2>УСЛУГИ</h2></div><p>Базовое обслуживание и программная настройка. Стоимость зависит от устройства и объёма работ.</p></div>
-<div class="grid">
-<article class="service" role="button" tabindex="0" aria-expanded="false"><span class="num">01 / CLEAN</span><span class="arrow">＋</span><h3>Чистка от пыли</h3><p>Очистка корпуса и компонентов от пыли с аккуратной сборкой.</p><div class="service-more"><p>Удаляем пыль из корпуса, вентиляторов, фильтров и доступных элементов охлаждения. После чистки проверяем, что всё собрано корректно и вентиляторы работают нормально.</p><p><b>Что входит:</b> осмотр компьютера, очистка доступных компонентов, очистка пылевых фильтров, обратная сборка и проверка запуска.</p><p><b>Результат:</b> более чистая система и нормальный проход воздуха через корпус.</p><div class="service-gallery" aria-label="Фотографии услуги"><figure><img src="https://vmserviceit.com/cdn/shop/files/AdobeStock_435419534_7b8a1bdc-382d-427b-99eb-07544fbf057f-112276.jpg?v=1730904543" alt="Очистка внутренних компонентов" loading="lazy"><figcaption>Очистка внутренних компонентов</figcaption></figure><figure><img src="https://cloudfront-us-east-1.images.arcpublishing.com/infobae/5JDPBYEH25AQBEEMHMOEAP33GM.png" alt="Чистка корпуса и вентиляторов" loading="lazy"><figcaption>Чистка корпуса и вентиляторов</figcaption></figure></div><a class="service-order" href="#contact" data-service="Чистка от пыли">ЗАКАЗАТЬ УСЛУГУ ↗</a></div></article>
-<article class="service" role="button" tabindex="0" aria-expanded="false"><span class="num">02 / THERMAL</span><span class="arrow">＋</span><h3>Замена термопасты</h3><p>Обслуживание системы охлаждения и замена термоинтерфейса.</p><div class="service-more"><p>Снимаем систему охлаждения, удаляем старый термоинтерфейс и наносим новый. Перед работой осматриваем крепления и состояние охлаждения.</p><p><b>Что входит:</b> разборка узла охлаждения, очистка контактных поверхностей, нанесение новой термопасты, установка охлаждения и проверка температур.</p><p><b>Важно:</b> необходимость обслуживания и подходящий материал определяются после осмотра устройства.</p><div class="service-gallery" aria-label="Фотографии услуги"><figure><img src="https://content.box.co.uk/website-assests/applying-thermal-paste-cpu-pea-method.jpg" alt="Нанесение термопасты на процессор" loading="lazy"><figcaption>Нанесение термопасты на процессор</figcaption></figure><figure><img src="https://profixelektronik.com/frontend/uploads/2024/02/gtx-1650-ekran-karti-isinma-sorunu-770x500.jpg" alt="Обслуживание системы охлаждения видеокарты" loading="lazy"><figcaption>Обслуживание системы охлаждения видеокарты</figcaption></figure></div><a class="service-order" href="#contact" data-service="Замена термопасты">ЗАКАЗАТЬ УСЛУГУ ↗</a></div></article>
-<article class="service" role="button" tabindex="0" aria-expanded="false"><span class="num">03 / GPU CARE</span><span class="arrow">＋</span><h3>Обслуживание видеокарт</h3><p>Профилактическое обслуживание видеокарты и проверка работы охлаждения.</p><div class="service-more"><p>Проводим внешний осмотр видеокарты, очищаем доступные участки от пыли и проверяем работу системы охлаждения.</p><p><b>Что входит:</b> осмотр корпуса и вентиляторов, очистка от пыли, проверка вращения вентиляторов и контроль работы после сборки.</p><p><b>Дополнительно:</b> разборка, замена термопасты или термопрокладок выполняются только после согласования и оценки состояния карты.</p><div class="service-gallery" aria-label="Фотографии услуги"><figure><img src="https://profixelektronik.com/frontend/uploads/2024/02/gtx-1650-ekran-karti-isinma-sorunu-770x500.jpg" alt="Работа с платой видеокарты" loading="lazy"><figcaption>Работа с платой видеокарты</figcaption></figure><figure><img src="https://profixelektronik.com/frontend/uploads/2024/02/rtx-3060-ekran-karti-isinma-sorunu-770x500.jpg" alt="Снятый радиатор и компоненты охлаждения" loading="lazy"><figcaption>Снятый радиатор и компоненты охлаждения</figcaption></figure></div><a class="service-order" href="#contact" data-service="Обслуживание видеокарты">ЗАКАЗАТЬ УСЛУГУ ↗</a></div></article>
-<article class="service" role="button" tabindex="0" aria-expanded="false"><span class="num">04 / WINDOWS</span><span class="arrow">＋</span><h3>Переустановка Windows</h3><p>Установка и базовая настройка операционной системы и драйверов.</p><div class="service-more"><p>Помогаем переустановить Windows и подготовить компьютер к повседневной работе.</p><p><b>Что входит:</b> согласование версии системы, установка Windows, установка необходимых драйверов, базовая настройка и проверка основных функций.</p><p><b>Важно:</b> перед переустановкой нужно сохранить важные файлы. Форматирование диска и перенос данных заранее согласовываются.</p><div class="service-gallery" aria-label="Фотографии услуги"><figure><img src="https://technoidinc.com/cdn/shop/articles/windows_installation_media.webp?v=1715965166&width=1024" alt="Экран установки Windows" loading="lazy"><figcaption>Экран установки Windows</figcaption></figure><figure><img src="https://images.techadvisor.com/cmsdata/features/3634985/how-to-build-a-pc-15_thumb.jpg" alt="Настройка Windows на компьютере" loading="lazy"><figcaption>Настройка Windows на компьютере</figcaption></figure></div><a class="service-order" href="#contact" data-service="Переустановка Windows">ЗАКАЗАТЬ УСЛУГУ ↗</a></div></article>
-<article class="service" role="button" tabindex="0" aria-expanded="false"><span class="num">05 / TUNING</span><span class="arrow">＋</span><h3>Оптимизация Windows</h3><p>Настройка системы, автозагрузки и параметров для комфортной работы.</p><div class="service-more"><p>Проверяем настройки Windows и убираем лишнюю программную нагрузку без сомнительных «ускорителей» и обещаний прироста FPS.</p><p><b>Что входит:</b> проверка автозагрузки, настройка базовых параметров системы, проверка обновлений и драйверов, рекомендации по дальнейшему обслуживанию.</p><p><b>Результат:</b> более аккуратно настроенная система под задачи владельца.</p><div class="service-gallery" aria-label="Фотографии услуги"><figure><img src="https://static.wixstatic.com/media/d2e6a7_eb2ef42f51ed4cffa571015f8e662469~mv2.png/v1/fill/w_980%2Ch_551%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/d2e6a7_eb2ef42f51ed4cffa571015f8e662469~mv2.png" alt="Анализ параметров и производительности" loading="lazy"><figcaption>Анализ параметров и производительности</figcaption></figure><figure><img src="https://strafepc.com/_next/image?q=75&url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpab3s13n%2Fproduction%2Ff88668976355d3fd071392dbd31d4b425c5b3eb9-1200x896.png%3Frect%3D3%2C0%2C1195%2C896%26w%3D1200%26h%3D900&w=3840" alt="Проверка настроек игрового ПК" loading="lazy"><figcaption>Проверка настроек игрового ПК</figcaption></figure></div><a class="service-order" href="#contact" data-service="Оптимизация Windows">ЗАКАЗАТЬ УСЛУГУ ↗</a></div></article>
-<article class="service" role="button" tabindex="0" aria-expanded="false"><span class="num">06 / CHECK</span><span class="arrow">＋</span><h3>Диагностика</h3><p>Первичная проверка компьютера и помощь в определении причины проблемы.</p><div class="service-more"><p>Выясняем, с чем связана неисправность или нестабильная работа компьютера, и определяем, какие проверки нужны дальше.</p><p><b>Что входит:</b> опрос о симптомах, внешний осмотр, базовая проверка запуска и работы компонентов, предварительные выводы и варианты решения.</p><p><b>Важно:</b> сложная аппаратная диагностика и тестирование отдельных компонентов могут требовать дополнительного времени и отдельно согласовываются.</p><div class="service-gallery" aria-label="Фотографии услуги"><figure><img src="https://tkabilisim.com.tr/assets/uploads/tka-anakart-tamiri-11.jpg" alt="Проверка материнской платы" loading="lazy"><figcaption>Проверка материнской платы</figcaption></figure><figure><img src="https://ireland.apollo.olxcdn.com/v1/files/wlu6givpf3zf2-UA/image%3Bs%3D1280x853" alt="Осмотр компьютера и подключений" loading="lazy"><figcaption>Осмотр компьютера и подключений</figcaption></figure></div><a class="service-order" href="#contact" data-service="Диагностика">ЗАКАЗАТЬ УСЛУГУ ↗</a></div></article>
-</div></div></section>
-<section id="about"><div class="wrap about">
-<div><div class="eyebrow">02 / RELAPSE</div><h2>ЧИСТАЯ<br>РАБОТА.<br>ЧЁТКИЙ<br>РЕЗУЛЬТАТ.</h2></div>
-<div class="about-copy">RELAPSE — сервис для тех, кто хочет поддерживать свой компьютер в хорошем состоянии. Работаем аккуратно, объясняем, какие действия действительно нужны, и согласовываем объём работ заранее.
-<div class="features"><div class="feature"><b>Аккуратность</b>Бережное отношение к комплектующим.</div><div class="feature"><b>Прозрачность</b>Сначала согласуем работу и стоимость.</div><div class="feature"><b>По делу</b>Без лишних услуг и ненужных обещаний.</div><div class="feature"><b>На связи</b>Обсудим задачу до начала обслуживания.</div></div>
-</div></div></section>
-<section id="contact"><div class="wrap">
-<div class="section-top"><div><div class="eyebrow">03 / ЗАЯВКА</div><h2>ОБСУДИМ<br>ТВОЮ ЗАДАЧУ</h2></div><p>Заполни короткую форму и выбери, куда удобнее отправить заявку: в Telegram или MAX.</p></div>
-<div class="request-panel">
-<form id="requestForm">
-<label for="clientName">ТВОЁ ИМЯ</label><input id="clientName" name="name" placeholder="Как к тебе обращаться?" required>
-<label for="serviceType">ЧТО НУЖНО СДЕЛАТЬ?</label><select id="serviceType" name="service"><option>Чистка от пыли</option><option>Замена термопасты</option><option>Обслуживание видеокарты</option><option>Переустановка Windows</option><option>Оптимизация Windows</option><option>Диагностика</option><option>Другое</option></select>
-<label for="problem">КОММЕНТАРИЙ</label><textarea id="problem" name="problem" rows="4" placeholder="Опиши задачу или проблему (необязательно)"></textarea>
-<label for="messenger">КУДА ОТПРАВИТЬ ЗАЯВКУ?</label><select id="messenger" name="messenger"><option value="telegram">Telegram</option><option value="max">MAX</option></select>
-<button class="btn primary submit-btn" id="submitRequest" type="submit">ОТПРАВИТЬ ЗАЯВКУ В TELEGRAM ↗</button>
-<p class="form-note" id="messengerNote">Откроется чат <b>@relapse_316</b> с готовым текстом. Тебе останется нажать «Отправить».</p>
-<div class="contact-number">MAX: <a href="tel:+79397033881">+7 939 703-38-81</a></div>
-</form>
-</div></div></section>
+  <section class="hero" id="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 class="wordmark" aria-label="RELAPSE"><span class="ch" style="--i:0" aria-hidden="true">R</span><span class="ch" style="--i:1" aria-hidden="true">E</span><span class="ch" style="--i:2" aria-hidden="true">L</span><span class="ch" style="--i:3" aria-hidden="true">A</span><span class="ch" style="--i:4" aria-hidden="true">P</span><span class="ch" style="--i:5" aria-hidden="true">S</span><span class="ch" style="--i:6" aria-hidden="true">E</span><span class="vh"> — обслуживание ПК и ноутбуков</span></h1>
+        <p class="lede">Ваш компьютер снова работает так, как должен.</p>
+        <p class="hero-text">Чистим от пыли, меняем термопасту, обслуживаем охлаждение и видеокарты, настраиваем Windows под работу и игры.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#" data-tg target="_blank" rel="noopener">Записаться</a>
+          <a class="btn" href="#services">Смотреть услуги</a>
+        </div>
+      </div>
+
+      <div class="die-wrap" aria-hidden="true">
+        <svg class="die" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="ihsGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0" stop-color="#3A2514"/>
+              <stop offset=".6" stop-color="#17130F"/>
+              <stop offset="1" stop-color="#0F1013"/>
+            </radialGradient>
+            <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#E8B27A" stop-opacity=".5"/>
+              <stop offset=".5" stop-color="#C98A4B" stop-opacity=".16"/>
+              <stop offset="1" stop-color="#C98A4B" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle class="die-halo" cx="300" cy="300" r="250" fill="url(#haloGrad)"/>
+          <rect class="pkg" x="110" y="110" width="380" height="380" rx="22"/>
+          <g id="pins"></g>
+          <rect class="ihs" x="170" y="170" width="260" height="260" rx="14"/>
+          <rect class="ihs-ring" x="186" y="186" width="228" height="228" rx="8"/>
+          <rect class="die-frame" x="235" y="235" width="130" height="130" rx="6"/>
+          <g id="cores"></g>
+
+          <g id="pipes"></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services" aria-labelledby="servicesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="servicesTitle">Что мы делаем</h2>
+        <p>Выберите услугу, чтобы увидеть, что в неё входит, и сразу записаться.</p>
+      </div>
+      <div class="grid pre" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="process" aria-labelledby="processTitle" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="processTitle">Как проходит работа</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1</span><b>Пишете в Telegram</b><p>Нажимаете «Записаться» и коротко описываете устройство и что вас беспокоит.</p></li>
+        <li><span class="n">2</span><b>Уточняем детали</b><p>Мастер отвечает вам в Telegram, согласовывает объём работ, стоимость и время.</p></li>
+        <li><span class="n">3</span><b>Выполняем работу</b><p>Делаем только то, о чём договорились.</p></li>
+        <li><span class="n">4</span><b>Показываем результат</b><p>Объясняем, что было сделано, и отвечаем на ваши вопросы.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">Опишите, что происходит с компьютером</h2>
+          <p>Напишите нам в Telegram. Мастер ответит и подберёт удобное время.</p>
+        </div>
+        <a class="btn primary" href="#" data-tg target="_blank" rel="noopener">Записаться</a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap foot"><strong>RELAPSE</strong><span>PC SERVICE · ТОЛЬЯТТИ</span><span>© 2026 RELAPSE. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</span></div></footer>
-<button id="rlChatBtn" type="button" aria-label="Открыть чат"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span id="rlBadge">0</span></button>
-<div id="rlChat" role="dialog" aria-label="Чат с RELAPSE">
-<div class="rl-head"><div><b>RELAPSE</b><small>Чат · отвечаем, как только увидим</small></div><button class="rl-close" id="rlClose" type="button" aria-label="Закрыть">×</button></div>
-<div class="rl-msgs" id="rlMsgs"></div>
-<form class="rl-form" id="rlForm">
-<input id="rlName" maxlength="40" placeholder="Ваше имя (необязательно)" autocomplete="name">
-<div class="rl-row"><textarea id="rlText" rows="1" maxlength="1000" placeholder="Напишите сообщение…" required></textarea><button class="rl-send" id="rlSend" type="submit">→</button></div>
-</form>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">RELAPSE</span>
+    <span>Обслуживание ПК и ноутбуков</span>
+  </div>
+</footer>
+
+<!-- Service sheet -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <article class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+    <div class="panel-top rv">
+      <span class="ico" id="sheetIcon"></span>
+      <button class="x" type="button" id="sheetClose" aria-label="Закрыть"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+    </div>
+    <h3 class="rv" id="sheetTitle"></h3>
+    <p class="lead rv" id="sheetLead"></p>
+    <div class="cols rv">
+      <div><h4>Что входит</h4><ul class="list" id="sheetIncludes"></ul></div>
+      <div><h4>Когда стоит обратиться</h4><ul class="list" id="sheetSigns"></ul></div>
+    </div>
+    <div class="result rv"><b>Результат</b><span id="sheetResult"></span></div>
+    <div class="panel-cta rv">
+      <button class="btn primary" type="button" id="sheetBook">Записаться на эту услугу</button>
+      <span>Стоимость обсудим в Telegram после уточнения деталей.</span>
+    </div>
+  </article>
 </div>
+
+<noscript><p style="position:fixed;inset:auto 0 0 0;margin:0;padding:14px;background:#14171C;text-align:center">Для работы сайта включите JavaScript.</p></noscript>
+
 <script>
-/* Live chat → Telegram. Если сайт лежит НЕ на том же домене, что сервер чата, впишите адрес сервера: */
-window.RELAPSE_CHAT_API = window.RELAPSE_CHAT_API || ''; // например 'https://chat.example.com'
-(function(){
-  const API=window.RELAPSE_CHAT_API, $=id=>document.getElementById(id);
-  const box=$('rlChat'),btn=$('rlChatBtn'),badge=$('rlBadge'),list=$('rlMsgs'),form=$('rlForm'),txt=$('rlText'),nameEl=$('rlName'),sendBtn=$('rlSend');
-  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-  let sid=store.get('rl_sid');
-  if(!sid||!/^[a-z0-9]{16,32}$/.test(sid)){
-    const a=new Uint8Array(12);(window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*256)}).getRandomValues(a);
-    sid=Array.from(a,b=>(b%36).toString(36)).join('')+Date.now().toString(36);store.set('rl_sid',sid);
+"use strict";
+
+/* ====================================================================
+   НАСТРОЙКИ. Впишите сюда ваш ник в Telegram без знака @.
+   Например, если ваша ссылка t.me/ivan_pc, то здесь "ivan_pc".
+   ==================================================================== */
+const TELEGRAM_USER = "relapse_316";
+
+function tgLink(service) {
+  const text = service
+    ? "Здравствуйте! Хочу записаться на услугу: " + service + "."
+    : "Здравствуйте! Хочу записаться на обслуживание.";
+  return "https://t.me/" + TELEGRAM_USER + "?text=" + encodeURIComponent(text);
+}
+
+const $ = (s, r = document) => r.querySelector(s);
+const RM = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------- Иконки ---------------- */
+const ICONS = {
+  fan: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4c0-3 1.2-5.2 3.4-5.4-.2 2.3-1.2 4.2-3.4 5.4z"/><path d="M12 10.4c0-3 1.2-5.2 3.4-5.4-.2 2.3-1.2 4.2-3.4 5.4z" transform="rotate(120 12 12)"/><path d="M12 10.4c0-3 1.2-5.2 3.4-5.4-.2 2.3-1.2 4.2-3.4 5.4z" transform="rotate(240 12 12)"/></svg>',
+  paste: '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M12 9.3c1.4 1.8 2 2.7 2 3.6a2 2 0 0 1-4 0c0-.9.6-1.8 2-3.6z"/></svg>',
+  gpu: '<svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="10" rx="1.6"/><circle cx="9" cy="11.5" r="3.2"/><circle cx="9" cy="11.5" r=".7"/><circle cx="16.4" cy="11.5" r="2.2"/><path d="M5 16.5v2.5M8 16.5v2.5"/></svg>',
+  cooler: '<svg viewBox="0 0 24 24"><path d="M5 20V10M9 20V7M13 20V7M17 20V10"/><path d="M3 20h18"/><path d="M9 2.5c-.9 1 .9 1.6 0 2.8M13 2.5c-.9 1 .9 1.6 0 2.8"/></svg>',
+  win: '<svg viewBox="0 0 24 24"><path d="M3.5 5.6 11 4.5v7H3.5zM12.6 4.3l7.9-1.1v8.3h-7.9zM3.5 12.5H11v7l-7.5-1.1zM12.6 12.5h7.9v8.3l-7.9-1.1z"/></svg>',
+  drivers: '<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="9" rx="2"/><path d="M12 2.5v8M8.8 7.6 12 10.8l3.2-3.2"/><path d="M8 19v2M16 19v2"/></svg>',
+  tune: '<svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+  trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>',
+  game: '<svg viewBox="0 0 24 24"><path d="M7 7h10a4 4 0 0 1 4 4.3l-.6 4.2a2.4 2.4 0 0 1-4.2 1.2L14.5 15h-5l-1.7 1.7a2.4 2.4 0 0 1-4.2-1.2L3 11.3A4 4 0 0 1 7 7z"/><path d="M8 10v3M6.5 11.5h3"/><circle cx="15.5" cy="10.8" r=".6"/><circle cx="17.5" cy="12.6" r=".6"/></svg>'
+};
+
+/* ---------------- Услуги. Тексты можно свободно править. ---------------- */
+const SERVICES = [
+  {
+    id: "dust", span: "s7", icon: "fan",
+    title: "Чистка ПК и ноутбуков от пыли",
+    short: "Разберём корпус и уберём пыль из радиаторов, вентиляторов и блока питания.",
+    lead: "Пыль забивает радиаторы и мешает вентиляторам. Из-за этого растут температуры, шум и падает скорость работы под нагрузкой. Регулярная чистка возвращает охлаждению исходную эффективность.",
+    includes: [
+      "Аккуратная разборка корпуса или ноутбука",
+      "Очистка радиаторов, вентиляторов и пылевых фильтров",
+      "Чистка блока питания и внутренних поверхностей корпуса",
+      "Сборка и проверка работы всех вентиляторов",
+      "Контроль температур после чистки"
+    ],
+    signs: [
+      "Вентиляторы шумят сильнее обычного",
+      "Устройство сильно греется",
+      "Компьютер перезагружается или выключается под нагрузкой",
+      "Заметны подтормаживания в играх и тяжёлых программах"
+    ],
+    result: "Тише работает, меньше греется, стабильнее держит нагрузку."
+  },
+  {
+    id: "paste", span: "s5", icon: "paste",
+    title: "Замена термопасты на процессоре",
+    short: "Снимем высохшую пасту и нанесём новую, чтобы процессор снова хорошо отдавал тепло.",
+    lead: "Со временем термопаста высыхает и хуже передаёт тепло от процессора к кулеру. Замена возвращает нормальный теплообмен и снижает температуру.",
+    includes: [
+      "Снятие системы охлаждения процессора",
+      "Удаление старой пасты и обезжиривание поверхностей",
+      "Нанесение новой термопасты",
+      "Установка кулера с правильным прижимом",
+      "Сравнение температур до и после"
+    ],
+    signs: [
+      "Процессор горячий даже без нагрузки",
+      "Температура быстро скачет вверх при запуске программ",
+      "Паста не менялась несколько лет",
+      "Процессор снижает частоту из-за перегрева"
+    ],
+    result: "Процессор работает холоднее и не сбрасывает производительность из-за нагрева."
+  },
+  {
+    id: "gpu", span: "s4", icon: "gpu",
+    title: "Обслуживание видеокарт",
+    short: "Чистка радиатора и вентиляторов, свежая паста на графическом чипе.",
+    lead: "Видеокарта сильнее всего нагревается в играх и графических задачах. Обслуживание снижает температуру чипа и шум её вентиляторов.",
+    includes: [
+      "Снятие системы охлаждения видеокарты",
+      "Чистка радиатора и вентиляторов",
+      "Замена термопасты на графическом чипе",
+      "Осмотр термопрокладок на памяти и питании, замена при необходимости",
+      "Проверка вентиляторов и температур под нагрузкой"
+    ],
+    signs: [
+      "Видеокарта шумит и сильно греется в играх",
+      "Падает частота кадров после долгой игры",
+      "Появились артефакты или вылеты в играх",
+      "Видеокарту давно не обслуживали"
+    ],
+    result: "Видеокарта держит нагрузку холоднее и тише."
+  },
+  {
+    id: "cooling", span: "s4", icon: "cooler",
+    title: "Чистка системы охлаждения",
+    short: "Кулеры, радиаторы, корпусные вентиляторы и жидкостное охлаждение.",
+    lead: "Охлаждение работает как система: кулер процессора, корпусные вентиляторы, радиаторы и воздушные потоки. Проверяем и приводим в порядок всё целиком.",
+    includes: [
+      "Очистка башенных кулеров, радиаторов и корпусных вентиляторов",
+      "Осмотр системы жидкостного охлаждения: помпа, радиатор, трубки",
+      "Проверка работы и скорости вентиляторов",
+      "Проверка направления воздушных потоков в корпусе",
+      "Рекомендации по улучшению охлаждения"
+    ],
+    signs: [
+      "Растёт температура при обычной работе",
+      "Слышны вибрация или скрежет вентиляторов",
+      "Вентиляторы то разгоняются, то затихают без причины",
+      "Давно не обслуживали систему охлаждения"
+    ],
+    result: "Охлаждение работает ровно, температуры в норме."
+  },
+  {
+    id: "windows", span: "s4", icon: "win",
+    title: "Переустановка Windows 10 / 11",
+    short: "Чистая установка системы и подготовка к работе.",
+    lead: "Переустановка помогает, когда система работает нестабильно, тормозит, заражена или просто накопила много лишнего. Начинаем с чистого листа.",
+    includes: [
+      "Сохранение важных файлов перед установкой",
+      "Чистая установка Windows 10 или 11",
+      "Разметка дисков",
+      "Установка обновлений системы",
+      "Базовая настройка и проверка, что всё запускается"
+    ],
+    signs: [
+      "Система тормозит, зависает или выдаёт ошибки",
+      "Windows не загружается или часто перезагружается",
+      "На компьютере много лишних программ и непонятных процессов",
+      "Нужна свежая система на новом или обновлённом ПК"
+    ],
+    result: "Чистая система, которая быстро загружается и стабильно работает."
+  },
+  {
+    id: "drivers", span: "s4", icon: "drivers",
+    title: "Установка необходимых драйверов",
+    short: "Все нужные драйверы с официальных сайтов производителей.",
+    lead: "Без правильных драйверов устройства работают хуже или не работают вовсе. Подбираем подходящие версии и устанавливаем их.",
+    includes: [
+      "Определение всех устройств в компьютере",
+      "Драйверы чипсета, видеокарты, звука и сети",
+      "Драйверы Wi-Fi, Bluetooth и других модулей",
+      "Скачивание только с официальных сайтов производителей",
+      "Проверка, что в диспетчере устройств нет проблем"
+    ],
+    signs: [
+      "Нет звука, сети или Wi-Fi",
+      "Экран работает в неправильном разрешении",
+      "Игры работают хуже, чем должны",
+      "В диспетчере устройств есть неопознанные устройства"
+    ],
+    result: "Все устройства определены и работают корректно."
+  },
+  {
+    id: "tune", span: "s4", icon: "tune",
+    title: "Оптимизация и настройка Windows",
+    short: "Автозагрузка, службы, питание и обновления: система работает ровнее.",
+    lead: "Настраиваем систему под ваше устройство и задачи, чтобы она быстрее загружалась, отзывалась и не отвлекала лишним.",
+    includes: [
+      "Очистка автозагрузки от лишних программ",
+      "Настройка электропитания и поведения обновлений",
+      "Отключение ненужных фоновых функций",
+      "Проверка состояния диска и системных файлов",
+      "Настройка удобного рабочего окружения"
+    ],
+    signs: [
+      "Windows долго загружается",
+      "Система отвлекает уведомлениями и фоновыми процессами",
+      "Компьютер стал медленнее, чем раньше",
+      "Нужно привести систему в порядок без переустановки"
+    ],
+    result: "Система быстрее загружается и спокойнее работает в фоне."
+  },
+  {
+    id: "junk", span: "s4", icon: "trash",
+    title: "Удаление лишних программ и мусора",
+    short: "Уберём ненужные программы, временные файлы и остатки удалённых приложений.",
+    lead: "За годы работы на компьютере накапливаются программы, которыми вы не пользуетесь, временные файлы и следы старых установок. Всё это занимает место и тормозит систему.",
+    includes: [
+      "Анализ установленных программ вместе с вами",
+      "Удаление ненужных и подозрительных приложений",
+      "Очистка временных файлов и кэша",
+      "Чистка расширений и автозапуска в браузере",
+      "Освобождение места на диске"
+    ],
+    signs: [
+      "Диск почти заполнен",
+      "В браузере появляется реклама или чужие расширения",
+      "Много программ, которыми вы не пользуетесь",
+      "Компьютер стал загружаться и работать медленнее"
+    ],
+    result: "Больше свободного места, чище система, ничего лишнего в фоне."
+  },
+  {
+    id: "gaming", span: "s12", icon: "game",
+    title: "Настройка ПК для комфортной работы и игр",
+    short: "Параметры системы и видеодрайвера под ваши задачи: работа, учёба, игры.",
+    lead: "Один и тот же компьютер можно настроить по-разному. Подбираем параметры под то, чем вы занимаетесь: чтобы игры шли плавнее, а работа не отвлекала лишним.",
+    includes: [
+      "Режим питания и параметры производительности Windows",
+      "Настройка драйвера видеокарты и частоты обновления монитора",
+      "Закрытие лишних фоновых процессов",
+      "Настройки в нужных вам играх по запросу",
+      "Проверка температур и стабильности под нагрузкой"
+    ],
+    signs: [
+      "В играх просадки частоты кадров и подлагивания",
+      "Монитор работает не на полной частоте",
+      "Компьютер шумит или греется во время работы",
+      "Хочется получить максимум от текущего железа"
+    ],
+    result: "Игры идут плавнее, работа комфортнее, система настроена под вас."
   }
-  nameEl.value=store.get('rl_name')||'';
-  let after=0,unread=0,seen=new Set(),open=false,timer=null,hasHistory=false;
-  function add(from,text,id){
-    if(id){if(seen.has(id))return;seen.add(id)}
-    const d=document.createElement('div');d.className='rl-m '+from;d.textContent=text;list.appendChild(d);list.scrollTop=list.scrollHeight;
+];
+
+/* ====================================================================
+   HERO: схема процессора
+   ==================================================================== */
+(function buildDie() {
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    parent.appendChild(el);
+    return el;
+  };
+  // контакты по периметру
+  const pins = $("#pins");
+  for (let i = 0; i < 15; i++) {
+    const p = 140 + i * 22.857;
+    mk("line", { class: "pin", x1: p, y1: 98, x2: p, y2: 108 }, pins);
+    mk("line", { class: "pin", x1: p, y1: 492, x2: p, y2: 502 }, pins);
+    mk("line", { class: "pin", x1: 98, y1: p, x2: 108, y2: p }, pins);
+    mk("line", { class: "pin", x1: 492, y1: p, x2: 502, y2: p }, pins);
   }
-  add('sys','Здравствуйте! Напишите, что случилось с компьютером — ответим здесь же.');
-  function setBadge(){badge.style.display=unread?'block':'none';badge.textContent=unread>9?'9+':unread}
-  async function poll(){
-    try{
-      const r=await fetch(API+'/api/chat/poll?sid='+sid+'&after='+after,{cache:'no-store'});
-      if(r.ok){
-        const j=await r.json();
-        (j.msgs||[]).forEach(m=>{
-          after=Math.max(after,m.id);
-          if(seen.has(m.id))return;
-          if(m.from==='owner'){add('owner',m.text,m.id);if(!open){unread++;setBadge()}}
-          else add('visitor',m.text,m.id);
-          hasHistory=true;
-        });
-      }
-    }catch(e){}
-    schedule();
+  // ядра 4x4
+  const cores = $("#cores");
+  const size = 22, gap = 6, start = 235 + (130 - (4 * size + 3 * gap)) / 2;
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const d = ((r * 4 + c) * 0.37 % 3.6).toFixed(2);
+      mk("rect", { class: "core", x: start + c * (size + gap), y: start + r * (size + gap), width: size, height: size, rx: 3, style: "--d:-" + d + "s" }, cores);
+    }
   }
-  function schedule(){
-    clearTimeout(timer);
-    if(document.hidden){timer=setTimeout(poll,20000);return}
-    timer=setTimeout(poll,open?3000:12000);
-  }
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
-  function toggle(v){
-    open=v;box.classList.toggle('open',v);
-    if(v){unread=0;setBadge();setTimeout(()=>txt.focus(),50);list.scrollTop=list.scrollHeight;poll()}
-  }
-  btn.onclick=()=>toggle(!open);$('rlClose').onclick=()=>toggle(false);
-  document.querySelectorAll('a[href="#chat"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toggle(true)}));
-  txt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
-  txt.addEventListener('input',()=>{txt.style.height='auto';txt.style.height=Math.min(txt.scrollHeight,90)+'px'});
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();
-    const text=txt.value.trim();if(!text)return;
-    const name=nameEl.value.trim();store.set('rl_name',name);
-    sendBtn.disabled=true;
-    try{
-      const r=await fetch(API+'/api/chat/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid,text,name})});
-      const j=await r.json().catch(()=>({}));
-      if(r.ok&&j.ok){add('visitor',text,j.id);txt.value='';txt.style.height='auto';nameEl.style.display='none'}
-      else if(r.status===429)add('sys','Слишком часто. Подождите минуту и попробуйте снова.');
-      else add('sys','Не удалось отправить. Напишите нам в Telegram: @relapse_316');
-    }catch(err){add('sys','Нет связи с сервером. Напишите нам в Telegram: @relapse_316')}
-    sendBtn.disabled=false;txt.focus();
+  // медные тепловые трубки
+  const pipes = $("#pipes");
+  const paths = [
+    "M170 200 C110 200 78 150 56 84",
+    "M430 200 C490 200 522 150 544 84",
+    "M170 400 C110 400 78 450 56 516",
+    "M430 400 C490 400 522 450 544 516"
+  ];
+  const ends = [[56, 84], [544, 84], [56, 516], [544, 516]];
+  paths.forEach((d, i) => {
+    mk("path", { class: "pipe", d, pathLength: 1, style: "--d:" + i }, pipes);
+    mk("path", { class: "flow", d, pathLength: 1, style: "--d:" + i }, pipes);
+    mk("circle", { class: "pipe-end", cx: ends[i][0], cy: ends[i][1], r: 5, style: "--d:" + i }, pipes);
   });
-  poll();
 })();
-</script>
-<script>
-document.addEventListener('DOMContentLoaded',()=>{
-  const animated = document.querySelectorAll('#services .service, #about .about-copy, #about h2, #contact .section-top, #contact .callout');
-  animated.forEach(el=>el.classList.add('reveal-up'));
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },{threshold:0.14});
-    animated.forEach(el=>observer.observe(el));
-  } else {
-    animated.forEach(el=>el.classList.add('is-visible'));
-  }
+
+// свет в hero следует за курсором
+(function heroGlow() {
+  const hero = $("#hero");
+  let raf = 0, x = 72, y = 48;
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect();
+    x = ((e.clientX - r.left) / r.width) * 100;
+    y = ((e.clientY - r.top) / r.height) * 100;
+    if (!raf) raf = requestAnimationFrame(() => {
+      hero.style.setProperty("--gx", x.toFixed(1) + "%");
+      hero.style.setProperty("--gy", y.toFixed(1) + "%");
+      raf = 0;
+    });
+  });
+})();
+
+// шапка
+(function headerState() {
+  const bar = $("#bar");
+  const on = () => bar.classList.toggle("scrolled", window.scrollY > 24);
+  on();
+  window.addEventListener("scroll", on, { passive: true });
+})();
+
+/* ====================================================================
+   ПЛИТКИ УСЛУГ
+   ==================================================================== */
+(function buildTiles() {
+  const grid = $("#grid");
+  SERVICES.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tile " + s.span;
+    b.style.setProperty("--i", i);
+    b.dataset.id = s.id;
+    b.setAttribute("aria-haspopup", "dialog");
+    const body = s.span === "s12";
+    b.innerHTML =
+      '<span class="ico" aria-hidden="true">' + ICONS[s.icon] + '</span>' +
+      '<span class="body"><span class="t"></span><span class="d"></span></span>' +
+      '<span class="more"><span>Подробнее</span><span class="plus" aria-hidden="true"></span></span>';
+    $(".t", b).textContent = s.title;
+    $(".d", b).textContent = s.short;
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      b.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+    b.addEventListener("click", () => openSheet(s.id, b));
+    grid.appendChild(b);
+  });
+  // плитки появляются один раз, группой
+  const io = new IntersectionObserver(es => {
+    if (es.some(e => e.isIntersecting)) {
+      grid.classList.remove("pre");
+      grid.classList.add("in");
+      io.disconnect();
+    }
+  }, { threshold: .08 });
+  io.observe(grid);
+})();
+
+/* ====================================================================
+   КАРТОЧКА УСЛУГИ: раскрывается из плитки
+   ==================================================================== */
+const sheet = $("#sheet"), panel = $("#panel"), sheetBg = $("#sheetBg");
+let sheetTile = null, sheetService = null, sheetAnim = [], sheetOpen = false, lastFocus = null;
+
+function fillList(ul, items) {
+  ul.textContent = "";
+  items.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+}
+
+function tileInset(tileRect, panelRect) {
+  const t = Math.max(0, tileRect.top - panelRect.top);
+  const l = Math.max(0, tileRect.left - panelRect.left);
+  const r = Math.max(0, panelRect.right - tileRect.right);
+  const b = Math.max(0, panelRect.bottom - tileRect.bottom);
+  return `inset(${t}px ${r}px ${b}px ${l}px round 20px)`;
+}
+
+function openSheet(id, tile) {
+  const s = SERVICES.find(x => x.id === id);
+  if (!s || sheetOpen) return;
+  sheetOpen = true;
+  sheetTile = tile; sheetService = s; lastFocus = tile;
+
+  $("#sheetIcon").innerHTML = ICONS[s.icon];
+  $("#sheetTitle").textContent = s.title;
+  $("#sheetLead").textContent = s.lead;
+  fillList($("#sheetIncludes"), s.includes);
+  fillList($("#sheetSigns"), s.signs);
+  $("#sheetResult").textContent = s.result;
+
+  document.body.classList.add("locked");
+  sheet.classList.add("open");
+  sheet.setAttribute("aria-hidden", "false");
+  panel.scrollTop = 0;
+
+  const from = tileInset(tile.getBoundingClientRect(), panel.getBoundingClientRect());
+  const to = "inset(0px 0px 0px 0px round 26px)";
+  sheetAnim.forEach(a => a.cancel());
+  sheetAnim = [];
+
+  if (RM()) { sheetBg.style.opacity = 1; panel.style.clipPath = "none"; panel.focus(); return; }
+
+  sheetBg.style.opacity = 1;
+  sheetAnim.push(sheetBg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out" }));
+  panel.style.clipPath = to;
+  sheetAnim.push(panel.animate([{ clipPath: from }, { clipPath: to }], { duration: 720, easing: "cubic-bezier(.2,.8,.2,1)" }));
+  panel.querySelectorAll(".rv").forEach((el, i) => {
+    sheetAnim.push(el.animate(
+      [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }],
+      { duration: 600, delay: 260 + i * 70, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }
+    ));
+  });
+  sheetTile.style.visibility = "hidden";
+  panel.focus({ preventScroll: true });
+}
+
+function closeSheet() {
+  if (!sheetOpen) return Promise.resolve();
+  sheetOpen = false;
+  return new Promise(resolve => {
+    const done = () => {
+      sheet.classList.remove("open");
+      sheet.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("locked");
+      panel.style.clipPath = "";
+      sheetBg.style.opacity = 0;
+      if (sheetTile) sheetTile.style.visibility = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      resolve();
+    };
+    if (RM() || !sheetTile) return done();
+    sheetAnim.forEach(a => a.cancel());
+    const from = "inset(0px 0px 0px 0px round 26px)";
+    const to = tileInset(sheetTile.getBoundingClientRect(), panel.getBoundingClientRect());
+    sheetTile.style.visibility = "";
+    panel.querySelectorAll(".rv").forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" }));
+    sheetBg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 480, easing: "ease-in", fill: "forwards" });
+    const a = panel.animate([{ clipPath: from }, { clipPath: to }], { duration: 520, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" });
+    a.onfinish = done;
+    a.oncancel = done;
+  });
+}
+
+$("#sheetClose").addEventListener("click", closeSheet);
+sheetBg.addEventListener("click", closeSheet);
+sheet.addEventListener("click", e => { if (e.target === sheet) closeSheet(); });
+$("#sheetBook").addEventListener("click", () => {
+  window.open(tgLink(sheetService && sheetService.title), "_blank", "noopener");
 });
 
-document.querySelectorAll('.service').forEach(card=>{
-  const toggle=()=>{
-    const expanded=card.getAttribute('aria-expanded')==='true';
-    document.querySelectorAll('.service[aria-expanded="true"]').forEach(openCard=>{
-      openCard.setAttribute('aria-expanded','false');
-    });
-    card.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-  };
-  card.addEventListener('click',e=>{
-    if(e.target.closest('.service-order')) return;
-    toggle();
-  });
-  card.addEventListener('keydown',e=>{
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}
-  });
-});
-document.querySelectorAll('.service-order').forEach(link=>{
-  link.addEventListener('click',()=>{
-    const select=document.getElementById('serviceType');
-    if(select) select.value=link.dataset.service;
-  });
-});
-const messengerSelect=document.getElementById('messenger');
-const submitRequest=document.getElementById('submitRequest');
-const messengerNote=document.getElementById('messengerNote');
-function updateMessengerUI(){
-  const isMax=messengerSelect.value==='max';
-  submitRequest.textContent=isMax?'ПОДГОТОВИТЬ ЗАЯВКУ ДЛЯ MAX ↗':'ОТПРАВИТЬ ЗАЯВКУ В TELEGRAM ↗';
-  messengerNote.innerHTML=isMax
-    ?'Откроется MAX, а текст заявки скопируется. Найди RELAPSE по номеру <b>+7 939 703-38-81</b> и вставь сообщение в чат.'
-    :'Откроется чат <b>@relapse_316</b> с готовым текстом. Тебе останется нажать «Отправить».';
-}
-messengerSelect.addEventListener('change',updateMessengerUI);
-updateMessengerUI();
-document.getElementById('requestForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  const name=document.getElementById('clientName').value.trim();
-  const service=document.getElementById('serviceType').value;
-  const problem=document.getElementById('problem').value.trim();
-  const message=`Здравствуйте! Хочу оставить заявку в RELAPSE PC SERVICE.\n\nИмя: ${name}\nУслуга: ${service}\nКомментарий: ${problem || 'Не указан'}`;
-  if(messengerSelect.value==='telegram'){
-    const url='https://t.me/relapse_316?text='+encodeURIComponent(message);
-    const opened=window.open(url, '_blank');
-    if (!opened) window.location.assign(url);
-    return;
-  }
-  const opened=window.open('https://max.ru/', '_blank');
-  const copyText=message+'\n\nКонтакт MAX: +7 939 703-38-81';
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(copyText).then(()=>{
-      alert('Текст заявки скопирован. В MAX найди номер +7 939 703-38-81 и вставь сообщение в чат.');
-    }).catch(()=>{
-      window.prompt('Скопируй текст заявки и отправь его в MAX по номеру +7 939 703-38-81:',copyText);
-    });
-  }else{
-    window.prompt('Скопируй текст заявки и отправь его в MAX по номеру +7 939 703-38-81:',copyText);
-  }
-  if(!opened) window.location.assign('https://max.ru/');
-});
+
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetOpen) closeSheet(); });
+document.querySelectorAll("[data-tg]").forEach(a => { a.href = tgLink(); });
 </script>
-</body></html>
+</body>
+</html>
